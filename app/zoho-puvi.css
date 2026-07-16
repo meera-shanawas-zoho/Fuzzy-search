@@ -1,0 +1,35 @@
+/* ============================================================
+   Zoho Puvi — modern @font-face stylesheet
+   Single family "Zoho Puvi" mapped across weights 100–900,
+   plus italics, plus a "Zoho Puvi Mono" token for code.
+
+   Paths below are RELATIVE to this CSS file. Copy zoho-puvi.css
+   and the fonts/ folder together into your project (e.g. /public,
+   /assets, or /static), keeping them side by side. Then in your
+   app's entry CSS:  @import "./zoho-puvi.css";
+   ============================================================ */
+
+/* ---- Upright weights ----
+   Trimmed to the weights this widget actually uses (400/500/600)
+   to keep the uploaded package small. */
+@font-face {
+  font-family: "Zoho Puvi";
+  src: url("fonts/Zoho-Puvi-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Zoho Puvi";
+  src: url("fonts/Zoho-Puvi-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Zoho Puvi";
+  src: url("fonts/Zoho-Puvi-Semibold.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+/* ---- Recommended CSS variables (optional but encouraged) ---- */
+:root {
+  --font-sans: "Zoho Puvi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,141 @@
+/* ============================================================
+   Zoho UI Standards — design tokens
+   Phase 1 standards (P1:S1–S9). Pairs with zoho-puvi.css.
+
+   Usage: @import "./zoho-puvi.css"; @import "./zoho-tokens.css";
+   Then build with var(--*) tokens below. Night mode is handled
+   via [data-theme="night"] and prefers-color-scheme.
+   ============================================================ */
+
+:root {
+  /* ---- Primary accent colors (P1:S4 C) ---- */
+  --accent-cobalt:    #2C66DD;   /* default brand accent */
+  --accent-cardinal:  #CC3929;   /* error / destructive  */
+  --accent-fern:      #0C8844;   /* success / confirm    */
+  --accent-tangerine: #EBB625;   /* warning / attention  */
+
+  /* common accent shades/tints for hover & active states */
+  --accent-cobalt-hover:  #225CCF;  /* Cobalt S 30 */
+  --accent-cobalt-active: #1E52BB;  /* Cobalt S 40 */
+  --accent-cobalt-tint:   #EAF0FC;  /* Cobalt T 10 — subtle fill */
+
+  /* ---- Hyperlink (P1:S4 D) ---- */
+  --link-color:       #006AFF;   /* light / day mode */
+  --link-color-night: #00A6FF;   /* night mode       */
+
+  /* ---- Neutral palette — Shades (on light bg) (P1:S4) ----
+     Ordered light → dark. Grey S 00 and the darkest steps are
+     taken verbatim from the standard; intermediate steps follow
+     the documented neutral ramp. */
+  --grey-s-00: #F5F5F5;
+  --grey-s-10: #E9E9E9;
+  --grey-s-20: #939393;
+  --grey-s-30: #7A7A7A;
+  --grey-s-40: #626262;
+  --grey-s-50: #494949;
+  --grey-s-60: #313131;
+  --grey-s-70: #181818;
+  --grey-s-80: #0C0C0C;
+
+  /* ---- Neutral palette — Tints (on dark bg) (P1:S4) ---- */
+  --grey-t-00: #07080A;
+  --grey-t-10: #202123;
+  --grey-t-20: #39393B;
+  --grey-t-30: #525354;
+  --grey-t-40: #6A6B6C;
+  --grey-t-50: #838485;
+  --grey-t-60: #9C9C9D;
+  --grey-t-70: #B5B5B6;
+  --grey-t-80: #CDCECE;
+  --grey-t-90: #E7E7E7;
+  --grey-t-95: #F2F2F3;
+
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-charcoal: #0E1015;   /* dark theme base */
+
+  /* ---- Semantic surface / text (light theme default) ---- */
+  --surface-base:    #FFFFFF;
+  --surface-subtle:  #F5F5F5;   /* Grey S 00 */
+  --border-default:  #939393;   /* Grey S 20 */
+  --border-subtle:   #E9E9E9;   /* Grey S 10 */
+  --text-primary:    #181818;
+  --text-secondary:  #626262;
+  --link:            var(--link-color);
+
+  /* ---- Spacing — 8-point grid (P1:S1) ---- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;   /* buttons (P1:S8) */
+  --radius-md: 5px;   /* theme thumbnails (P1:S4) */
+  --radius-lg: 8px;   /* dropdowns, hover selection (P1:S3/S6) */
+
+  /* ---- Layout dimensions ---- */
+  --navbar-height: 48px;    /* P1:S1 A */
+  --panel-width:   400px;   /* profile menu / notification panel (P1:S5/S6) */
+  --icon-size:     16px;    /* standard navbar icon (P1:S2) */
+  --icon-stroke:   1px;
+  --button-height: 32px;    /* P1:S8 */
+
+  /* ---- Typography (Puvi — see zoho-puvi.css) ---- */
+  --font-ui: var(--font-sans, "Zoho Puvi", system-ui, sans-serif);
+  --text-body:    1rem;      /* 16px */
+  --text-sm:      0.875rem;  /* 14px — labels, buttons */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+}
+
+/* ---- Night / dark theme overrides ---- */
+:root[data-theme="night"],
+:root[data-theme="dark"] {
+  --surface-base:   #0E1015;   /* charcoal */
+  --surface-subtle: #202123;   /* Grey T 10 */
+  --border-default: #525354;   /* Grey T 30 */
+  --border-subtle:  #39393B;   /* Grey T 20 */
+  --text-primary:   #F2F2F3;   /* Grey T 95 */
+  --text-secondary: #B5B5B6;   /* Grey T 70 */
+  --link:           var(--link-color-night);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-base:   #0E1015;
+    --surface-subtle: #202123;
+    --border-default: #525354;
+    --border-subtle:  #39393B;
+    --text-primary:   #F2F2F3;
+    --text-secondary: #B5B5B6;
+    --link:           var(--link-color-night);
+  }
+}
+
+/* ---- A few base rules that encode the standards ---- */
+a { color: var(--link); }
+
+.zoho-navbar { height: var(--navbar-height); }
+
+.zoho-btn {
+  height: var(--button-height);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  border: var(--icon-stroke) solid transparent;
+}
+.zoho-btn--primary   { background: var(--accent-cobalt); color: #fff; }
+.zoho-btn--primary:hover { background: var(--accent-cobalt-hover); }
+.zoho-btn--secondary { background: transparent; color: var(--accent-cobalt); border-color: var(--accent-cobalt); }
+.zoho-btn--tertiary  { background: transparent; color: var(--accent-cobalt); border-color: transparent; }
+.zoho-btn--ghost     { background: transparent; color: var(--text-primary); border-color: var(--border-default); }

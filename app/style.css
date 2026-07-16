@@ -1,69 +1,71 @@
-*{
+/* Fuzzy Search widget — styled with Zoho UI standards (Phase 1).
+   Tokens come from zoho-tokens.css; font from zoho-puvi.css. */
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  padding: 24px;
-  background: #f5f5f5;
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  background: var(--surface-base);
+  padding: var(--space-3);
 }
 
-h2 {
-  color: #333;
-  margin-bottom: 16px;
+.app-title {
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
 }
 
 .search-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 
 #searchBox {
   flex: 1;
-  padding: 10px;
-  font-size: 15px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  height: var(--button-height);
+  padding: 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: var(--icon-stroke) solid var(--border-default);
+  border-radius: var(--radius-sm);
 }
 
-#searchBtn {
-  padding: 10px 20px;
-  background: #e05c1a;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 15px;
-  cursor: pointer;
+#searchBox:focus {
+  outline: none;
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 0 0 2px var(--accent-cobalt-tint);
 }
 
-#searchBtn:hover {
-  background: #c44e14;
-}
-
+/* .zoho-btn / .zoho-btn--primary supply height, radius, font and
+   the Cobalt accent + hover from zoho-tokens.css. */
 #searchBtn:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
-}
-body {
-  background: rgb(237, 235, 235);
 }
 
 #status {
-  color: #888;
-  font-size: 13px;
-  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
   min-height: 18px;
 }
 
 .result-item {
-  background: white;
-  padding: 12px 16px;
-  margin-bottom: 8px;
-  border-radius: 6px;
-  border-left: 4px solid #e05c1a;
+  background: var(--surface-base);
+  padding: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-lg);
+  border: var(--icon-stroke) solid var(--border-subtle);
+  border-left: 4px solid var(--accent-cobalt);
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -72,20 +74,20 @@ body {
 }
 
 .result-item:hover {
-  background: #fff3ee;
+  background: var(--accent-cobalt-tint);
 }
 
 .result-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .result-name {
-  font-weight: bold;
-  color: #222;
-  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -93,16 +95,17 @@ body {
 }
 
 .result-module {
-  font-size: 11px;
-  color: white;
-  padding: 2px 8px;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-white);
+  padding: 2px var(--space-1);
   border-radius: 10px;
   flex-shrink: 0;
 }
 
 .result-score {
-  font-size: 12px;
-  color: #999;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
   flex-shrink: 0;
-  margin-left: 10px;
-} 
+  margin-left: var(--space-1);
+}
