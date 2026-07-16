@@ -1,8 +1,9 @@
+// Zoho Phase-1 accent palette: Cobalt / Cardinal / Tangerine / Fern.
 const MODULE_COLORS = {
-  Contacts: "#4a90d9",
-  Accounts: "#7b68ee",
-  Leads: "#e8a838",
-  Deals: "#3cb371"
+  Contacts: "#2C66DD",
+  Accounts: "#CC3929",
+  Leads: "#EBB625",
+  Deals: "#0C8844"
 };
 
 let debounceTimer = null;
@@ -237,7 +238,7 @@ function createResultCard(item) {
   const mod = document.createElement("span");
   mod.className = "result-module";
   mod.textContent = item.module || "Unknown";
-  mod.style.background = MODULE_COLORS[item.module] || "#888";
+  mod.style.background = MODULE_COLORS[item.module] || "#939393";
 
   const score = document.createElement("span");
   score.className = "result-score";
@@ -319,7 +320,7 @@ async function runSearch(limit = 8) {
     setLoading(false);
   }
 }
-searchBtn.addEventListener("click", runSearch(20));
+searchBtn.addEventListener("click", () => runSearch(20));
 searchBox.addEventListener("keydown", e => {
   if (e.key === "Enter") {e.preventDefault();runSearch(20);}
 });
